@@ -1,0 +1,90 @@
+*{/*reseteamos los estilos por defecto del navegador*/
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #f5f0f7;
+}
+
+/*estilo del header*/
+.header{/*damos color y forma al header*/
+    background-color: #e1d5e7;
+    border: 1px solid #9673a6;
+    padding: 24px 30px;
+    text-align: center;
+}
+.header h1{
+    font-size: 25px;
+    color: #4a2e5a;
+}
+.header p{
+    font-size: 16px;
+    color: #6b4a7a;
+}
+/*estilo del main*/
+.main{
+    padding: 30px;
+}
+/*estilo de la lista de los productos y porcentajes.*/
+.seccion-selector{
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+
+}
+.desplegable{
+    width: 140px;;
+
+}
+
+.desplegable-btn{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background-color: #e1d5e7;
+    border: 1px solid #9673a6;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4a2e5a;
+    cursor: pointer;
+}
+
+.desplegable-lista{
+    list-style: none;
+    background-color: #f5eef8;
+    border: 1px solid #9673a6;
+    border-top: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25 ease;
+
+}
+
+.desplegable-lista.open{
+    max-height: 200px;
+}
+
+.desplegable-lista li{
+    padding: 8px 12px;
+    font-size: 13px;
+    color: 4a2e5a;
+    border-bottom: 1px solid #d8c8e0;
+    cursor: pointer;
+}
+
+.desplegable-lista li:last-child{
+    border-bottom: none;
+}
+/*sección calcular(donde va el cajón de los resultados y la cantidad total del preparado.)*/
+.seccion-calcular{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+
+}

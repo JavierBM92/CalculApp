@@ -1,45 +1,51 @@
-*{/*reseteamos los estilos por defecto del navegador*/
+*{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
-body {
+body{
+    background-color: white;
     font-family: Georgia, serif;
-    background-color: #f5f0f7;
 }
-
-/*estilo del header*/
-.header{/*damos color y forma al header*/
+/*Estilo del header*/
+.header{/*aquí le damos color y forma.*/
     background-color: #e1d5e7;
     border: 1px solid #9673a6;
     padding: 24px 30px;
     text-align: center;
 }
-.header h1{
+.header h1{/*tamaño y color del título*/
     font-size: 25px;
     color: #4a2e5a;
 }
-.header p{
+.header p{/*estilo del subtítulo*/
     font-size: 16px;
     color: #6b4a7a;
 }
-/*estilo del main*/
+
 .main{
     padding: 30px;
 }
-/*estilo de la lista de los productos y porcentajes.*/
+/*aquí ponemos a la lista producto y porcentaje cenradas y una al lado de la otra.*/
+.fila-selectores{
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    margin-top: 30px;
+    width: 50%;
+    margin: 0 auto;
+}
+/*colocamos la sección de los selectores.*/
 .seccion-selector{
     display: flex;
     gap: 30px;
     margin-bottom: 40px;
 
 }
+/*ahora le vamos a dar forma y color a todos los desplegables*/
 .desplegable{
-    width: 140px;;
-
+    width: 140px;
 }
-
 .desplegable-btn{
     width: 100%;
     display: flex;
@@ -48,8 +54,7 @@ body {
     padding: 8px 12px;
     background-color: #e1d5e7;
     border: 1px solid #9673a6;
-    font-size: 14px;
-    font-weight: bold;
+    font-size: bold;
     color: #4a2e5a;
     cursor: pointer;
 }
@@ -80,13 +85,14 @@ body {
 .desplegable-lista li:last-child{
     border-bottom: none;
 }
-/*sección calcular(donde va el cajón de los resultados y la cantidad total del preparado.)*/
+/*damos forma a toda la seccion calcular*/
 .seccion-calcular{
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 30px;
     margin-bottom: 20px;
-
+    width: 50%;
+    margin: 0 auto;
 }
 .label-cantidad{
     border: 1px solid #ccc;
@@ -94,7 +100,7 @@ body {
     padding: 10px 14px;
     font-size: 13px;
     color: #555;
-    width: 130px;
+    width: 120px;
     text-align: center;
 }
 
@@ -104,9 +110,10 @@ body {
     padding: 10px 14px;
     font-size: 13px;
     color: #555;
-    width: 130px;
+    width: 120px;
     text-align: center;
 }
+
 .btn-calcular{
     background-color: #e1d5e7;
     border: 1px solid #9673a6;
@@ -116,10 +123,6 @@ body {
     font-weight: bold;
     color: #4a2e5a;
     cursor: pointer;
-}
-/*Sección del botón guardar*/
-.seccion-guardar{
-    margin-bottom: 40px;
 }
 
 .btn-guardar{
@@ -132,20 +135,25 @@ body {
     color: #4a2e5a;
     cursor: pointer;
 }
-/*Banner de cálculos anteriores*/
+
 .banner-calculos{
     background-color: #e1d5e7;
     border: 1px solid #9673a6;
     padding: 10px 20px;
+    text-align: center;
     font-size: 16px;
     color: #4a2e5a;
     margin-bottom: 20px;
+
 }
-/*Sección de resultados*/
+
 .seccion-resultados{
+    padding: 30px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 30px;
+    width: 50%;
+    margin: 0 auto;
 }
 
 .btn-mostrar{
@@ -165,6 +173,7 @@ body {
     font-size: 13px;
     color: #555;
     width: 200px;
+    height: 15px;
     text-align: center;
 }
 .flecha{

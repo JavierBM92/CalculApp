@@ -107,3 +107,67 @@ body {
     width: 130px;
     text-align: center;
 }
+.btn-calcular{
+    background-color: #e1d5e7;
+    border: 1px solid #9673a6;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4a2e5a;
+    cursor: pointer;
+}
+/*Sección del botón guardar*/
+.seccion-guardar{
+    margin-bottom: 40px;
+}
+
+.btn-guardar{
+    background-color: #e1d5e7;
+    border: 1px solid #9673a6;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4a2e5a;
+    cursor: pointer;
+}
+/*Banner de cálculos anteriores*/
+.banner-calculos{
+    background-color: #e1d5e7;
+    border: 1px solid #9673a6;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: #4a2e5a;
+    margin-bottom: 20px;
+}
+/*Sección de resultados*/
+.seccion-resultados{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-mostrar{
+    background-color: #e1d5e7;
+    border: 1px solid #9673a6;
+    border-radius: 6px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4a2e5a;
+    cursor: pointer;
+}
+.caja-resultados{
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #555;
+    width: 200px;
+    text-align: center;
+}
+.flecha{
+    font-size: 18px;
+    color: #9673a6;
+}

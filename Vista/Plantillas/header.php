@@ -19,11 +19,13 @@
             <button class="btn-calcular">Calcular</button>
         </div>
 
-        <form action="../Controlador/ControladorCalculo.php" method="POST">
-            <input type="hidden" name="producto_id" value=""/>
-            <input type="hidden" name="porcentaje_id" value=""/>
-            <input type="hidden" name="resultado" value=""/>
-            <button class="btn-guardar" type="submit">Guardar resultado</button>
-        </form>
-
+        <div class="seccion-guardar">
+            <form action="../Controlador/ControladorCalculo.php" method="POST">
+                <input type="hidden" name="producto_id" value=""/>
+                <input type="hidden" name="porcentaje_id" value=""/>
+                <input type="hidden" name="resultado" value=""/>
+                <button class="btn-guardar" type="submit">Guardar resultado</button>
+            </form>
+        </div>
+        
     </div>

@@ -1,182 +1,414 @@
-*{
+ /* ── Variables ── */
+:root {
+    --lila-oscuro:   #4a2e5a;
+    --lila-medio:    #9673a6;
+    --lila-claro:    #e1d5e7;
+    --lila-suave:    #f5eef8;
+    --lila-borde:    #cbb8d4;
+    --blanco:        #ffffff;
+    --gris-texto:    #6b5c77;
+    --gris-claro:    #f9f5fb;
+    --sombra:        0 2px 12px rgba(74, 46, 90, 0.10);
+    --sombra-hover:  0 6px 24px rgba(74, 46, 90, 0.18);
+    --radio:         10px;
+    --radio-sm:      6px;
+    --transicion:    all 0.22s ease;
+}
+ 
+/* ── Reset & Base ── */
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-body{
-    background-color: white;
-    font-family: Georgia, serif;
+ 
+html {
+    scroll-behavior: smooth;
 }
-/*Estilo del header*/
-.header{/*aquí le damos color y forma.*/
-    background-color: #e1d5e7;
-    border: 1px solid #9673a6;
-    padding: 24px 30px;
+ 
+body {
+    background-color: var(--gris-claro);
+    font-family: sans-serif;
+    font-size: 15px;
+    color: var(--lila-oscuro);
+    min-height: 100vh;
+}
+ 
+/* ── Header ── */
+.header {
+    background: linear-gradient(135deg, #d8c8e8 0%, #ede4f3 60%, #e8d8f0 100%);
+    border-bottom: 1.5px solid var(--lila-borde);
+    padding: 36px 24px 28px;
     text-align: center;
+    position: relative;
+    overflow: hidden;
 }
-.header h1{/*tamaño y color del título*/
-    font-size: 25px;
-    color: #4a2e5a;
+ 
+/* Decoración sutil de fondo */
+.header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(150,115,166,0.18) 0%, transparent 70%);
+    border-radius: 50%;
 }
-.header p{/*estilo del subtítulo*/
-    font-size: 16px;
-    color: #6b4a7a;
-}
-
-.main{
-    padding: 30px;
-}
-/*aquí ponemos a la lista producto y porcentaje cenradas y una al lado de la otra.*/
-.fila-selectores{
-    display: flex;
-    gap: 50px;
-    align-items: center;
-    margin-top: 30px;
-    width: 50%;
-    margin: 0 auto;
-}
-/*colocamos la sección de los selectores.*/
-.seccion-selector{
-    display: flex;
-    gap: 30px;
-    margin-bottom: 40px;
-
-}
-/*ahora le vamos a dar forma y color a todos los desplegables*/
-.desplegable{
+ 
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
     width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(150,115,166,0.12) 0%, transparent 70%);
+    border-radius: 50%;
 }
-.desplegable-btn{
+ 
+.header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: var(--lila-oscuro);
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+ 
+.header p {
+    font-size: clamp(13px, 2vw, 15px);
+    color: var(--gris-texto);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 0.8px;
+    position: relative;
+    z-index: 1;
+}
+ 
+/* ── Main ── */
+.main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+}
+/* ── Selectores ── */
+.fila-selectores {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+ 
+.seccion-selector {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 20px;
+}
+ 
+/* ── Desplegables ── */
+.desplegable {
+    flex: 1;
+    min-width: 140px;
+    max-width: 220px;
+    position: relative;
+}
+ 
+.desplegable label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--lila-medio);
+    margin-bottom: 6px;
+}
+ 
+.desplegable-btn {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 12px;
-    background-color: #e1d5e7;
-    border: 1px solid #9673a6;
-    font-size: bold;
-    color: #4a2e5a;
+    padding: 10px 14px;
+    background-color: var(--lila-suave);
+    border: 1.5px solid var(--lila-borde);
+    border-radius: var(--radio-sm);
+    font-size: 14px;
+    font-family: sans-serif;
+    font-weight: 500;
+    color: var(--lila-oscuro);
     cursor: pointer;
+    transition: var(--transicion);
+    
 }
-
-.desplegable-lista{
+ 
+.desplegable-btn:hover,
+.desplegable-btn:focus {
+    border-color: var(--lila-medio);
+    background-color: #ede4f3;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(150, 115, 166, 0.15);
+}
+ 
+.desplegable-btn .chevron {
+    font-size: 10px;
+    transition: transform 0.2s ease;
+}
+ 
+.desplegable-btn.abierto .chevron {
+    transform: rotate(180deg);
+}
+ 
+.desplegable-lista {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 100;
     list-style: none;
-    background-color: #f5eef8;
-    border: 1px solid #9673a6;
-    border-top: none;
+    background-color: var(--blanco);
+    border: 1.5px solid var(--lila-borde);
+    border-radius: var(--radio-sm);
+    box-shadow: var(--sombra-hover);
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.25 ease;
-
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+    opacity: 0;
 }
-
-.desplegable-lista.open{
-    max-height: 200px;
+ 
+.desplegable-lista.open {
+    max-height: 220px;
+    opacity: 1;
 }
-
-.desplegable-lista li{
-    padding: 8px 12px;
-    font-size: 13px;
-    color: #4a2e5a;
-    border-bottom: 1px solid #d8c8e0;
+ 
+.desplegable-lista li {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--gris-texto);
+    border-bottom: 1px solid var(--lila-claro);
     cursor: pointer;
+    transition: background-color 0.15s ease;
 }
-
-.desplegable-lista li:last-child{
+ 
+.desplegable-lista li:last-child {
     border-bottom: none;
 }
-/*damos forma a toda la seccion calcular*/
-.seccion-calcular{
+ 
+.desplegable-lista li:hover {
+    background-color: var(--lila-suave);
+    color: var(--lila-oscuro);
+}
+ 
+/* ── Sección Calcular ── */
+.seccion-calcular {
     display: flex;
     align-items: center;
-    gap: 30px;
-    margin-bottom: 20px;
-    width: 50%;
-    margin: 0 auto;
+    gap: 14px;
+    flex-wrap: wrap;
 }
-.label-cantidad{
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 10px 14px;
-    font-size: 13px;
-    color: #555;
-    width: 120px;
-    text-align: center;
-}
-
-.input-cantidad{
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 10px 14px;
-    font-size: 13px;
-    color: #555;
-    width: 120px;
-    text-align: center;
-}
-
-.btn-calcular{
-    background-color: #e1d5e7;
-    border: 1px solid #9673a6;
-    border-radius: 6px;
-    padding: 10px 24px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #4a2e5a;
-    cursor: pointer;
-}
-
-.btn-guardar{
-    background-color: #e1d5e7;
-    border: 1px solid #9673a6;
-    border-radius: 6px;
-    padding: 10px 24px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #4a2e5a;
-    cursor: pointer;
-}
-
-.banner-calculos{
-    background-color: #e1d5e7;
-    border: 1px solid #9673a6;
-    padding: 10px 20px;
-    text-align: center;
-    font-size: 16px;
-    color: #4a2e5a;
-    margin-bottom: 20px;
-
-}
-
-.seccion-resultados{
-    padding: 30px;
+ 
+.grupo-input {
     display: flex;
-    align-items: center;
-    gap: 30px;
-    width: 50%;
-    margin: 0 auto;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 110px;
+}
+ 
+.grupo-input label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--lila-medio);
+}
+ 
+.label-cantidad,
+.input-cantidad {
+    border: 1.5px solid var(--lila-borde);
+    border-radius: var(--radio-sm);
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: sans-serif;
+    color: var(--lila-oscuro);
+    width: 100%;
+    text-align: center;
+    background-color: var(--blanco);
+    transition: var(--transicion);
+}
+ 
+.input-cantidad {
+    background-color: var(--blanco);
+}
+ 
+.input-cantidad:focus {
+    outline: none;
+    border-color: var(--lila-medio);
+    box-shadow: 0 0 0 3px rgba(150, 115, 166, 0.15);
+}
+ 
+.input-cantidad::placeholder {
+    color: #bba8c8;
 }
 
-.btn-mostrar{
-    background-color: #e1d5e7;
-    border: 1px solid #9673a6;
-    border-radius: 6px;
-    padding: 10px 24px;
+.espacio-botones{
+    display: flex;
+    justify-content: space-between;
+    
+}
+ 
+/* ── Botones ── */
+.acciones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 4px;
+}
+ 
+.btn-calcular,
+.btn-guardar,
+.btn-mostrar {
+    border-radius: var(--radio-sm);
+    padding: 10px 22px;
     font-size: 14px;
-    font-weight: bold;
-    color: #4a2e5a;
+    font-family: sans-serif;
+    font-weight: 500;
     cursor: pointer;
+    transition: var(--transicion);
+    border: 1.5px solid var(--lila-medio);
+    white-space: nowrap;
 }
-.caja-resultados{
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 10px 14px;
-    font-size: 13px;
-    color: #555;
-    width: 200px;
-    height: 15px;
+ 
+.btn-calcular,
+.btn-mostrar,
+.btn-guardar {
+    background-color: var(--lila-oscuro);
+    color: var(--blanco);
+    border-color: var(--lila-oscuro);
+}
+ 
+.btn-calcular:hover,
+.btn-guardar:hover,
+.btn-mostrar:hover {
+    background-color: #3a2248;
+    box-shadow: var(--sombra-hover);
+    transform: translateY(-1px);
+}
+ 
+.btn-calcular:active,
+.btn-guardar:active,
+.btn-mostrar:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+ 
+/* ── Banner Cálculos ── */
+.banner-calculos {
+    background: linear-gradient(90deg, var(--lila-claro), #ede4f3);
+    border: 1px solid var(--lila-borde);
+    border-radius: var(--radio);
+    padding: 14px 24px;
     text-align: center;
-}
-.flecha{
+    font-family: Georgia, serif;
     font-size: 18px;
-    color: #9673a6;
+    font-weight: 600;
+    color: var(--lila-oscuro);
+    letter-spacing: 0.3px;
+    margin-bottom: 20px;
+}
+ 
+/* ── Sección Resultados ── */
+.seccion-resultados {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+ 
+.caja-resultados {
+    flex: 1;
+    min-width: 160px;
+    border: 1.5px solid var(--lila-borde);
+    border-radius: var(--radio-sm);
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--gris-texto);
+    background-color: var(--blanco);
+    text-align: center;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: italic;
+}
+ 
+/* ── Responsive ── */
+ 
+/* Tablets */
+@media (max-width: 780px) {
+    .tarjeta {
+        padding: 20px 18px;
+    }
+ 
+    .fila-selectores,
+    .seccion-selector {
+        flex-direction: column;
+        gap: 14px;
+    }
+ 
+    .desplegable {
+        max-width: 100%;
+    }
+ 
+    .seccion-calcular {
+        flex-direction: column;
+        align-items: stretch;
+    }
+ 
+    .acciones {
+        flex-direction: column;
+    }
+    .espacio-botones{
+        flex-direction: column;
+        gap: 14px;
+        
+    }
+ 
+    .btn-calcular,
+    .btn-guardar,
+    .btn-mostrar {
+        width: 100%;
+        text-align: center;
+    }
+ 
+    .seccion-resultados {
+        flex-direction: column;
+        align-items: stretch;
+    }
+ 
+    .caja-resultados {
+        min-width: unset;
+    }
+}
+ 
+/* Móviles pequeños */
+@media (max-width: 380px) {
+    .header {
+        padding: 24px 16px 20px;
+    }
+ 
+    .main {
+        padding: 20px 12px 40px;
+    }
+ 
+    .tarjeta {
+        padding: 16px 14px;
+    }
 }

@@ -1,13 +1,14 @@
 <?php
-require_once __DIR__ . '/../../config/db_config.php';// Cargamos el archivo de configuración.
+require_once __DIR__ . '/../config/db_config.php';// Cargamos el archivo de configuración.
+
 class BaseModelo{//Clase para establecer conexión.
 
     protected $pdo;// mantiene la conexión abierta con la base de datos.
 
-    /**
-     * El constructor se ejecuta automáticamente
-     * cuando se crea un objeto de esta clase (o una hija).
-     */
+    
+     //El constructor se ejecuta automáticamente
+     // cuando se crea un objeto de esta clase (o una hija).
+     
     public function __construct(){
 
         $this->conexion();
@@ -34,6 +35,4 @@ class BaseModelo{//Clase para establecer conexión.
         }
     }
 
-}    
-
-    ?>
+}

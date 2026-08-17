@@ -1,6 +1,7 @@
 <?php
-// aquí hay que añadir la coñexión a la base de datos con el requie_one
-require_once '../Modelo/ModeloProducto.php';
+
+require_once(dirname(__DIR__) . '/Modelo/ModeloProducto.php');
+require_once(dirname(__DIR__) . '/Modelo/ModeloCalculo.php');
 
 class ControladorProducto {
     private $modeloProducto;
@@ -11,15 +12,13 @@ class ControladorProducto {
 
     public function mostrarVistaProductos() {
         $productos = $this->modeloProducto->obtenerProductos();
-        // Aquí incluimos la vista para mostrar los productos
-        include '../Vista/VistaProducto.php';
+
+        try {
+            $calculos = (new ModeloCalculo())->obtenerCalculos();
+        } catch (Exception $e) {
+            $calculos = [];
+        }
+
+        include __DIR__ . '/../Vista/Principal.php';
     }
-
-
-
 }
-
-
-
-
-?>

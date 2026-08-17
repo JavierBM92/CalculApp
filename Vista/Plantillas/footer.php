@@ -1,4 +1,4 @@
-</div> <!-- cierre del main -->
-    <script src="../Vista/js/script.js"></script>
+    </div> <script src="/calculapp/Vista/js/script.js"></script>
 </body>
 </html>
+

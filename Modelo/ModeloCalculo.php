@@ -1,6 +1,6 @@
 <?php
 //necesitamos la conexion a la BBDD.
-require_once '../Modelo/BaseModelo.php';
+require_once(dirname(__DIR__) . '/Modelo/BaseModelo.php');
 
 //creamos la clase Cálculo
 class ModeloCalculo extends BaseModelo{
@@ -13,7 +13,7 @@ class ModeloCalculo extends BaseModelo{
 
     private $tabla = 'calculo';
 
-    //Llamamos al constructor del modelo para establecer la conexion a la BBDD.
+    //Llamamos al constructor del modelo para establecer la conexion a la BD.
     public function __construct(){
         parent::__construct();    
 
@@ -45,4 +45,3 @@ class ModeloCalculo extends BaseModelo{
 }
 
 
-?>

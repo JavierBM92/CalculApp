@@ -1,6 +1,6 @@
 <?php
 
-require_once '../Modelo/BaseModelo.php';
+require_once(dirname(__DIR__) . '/Modelo/BaseModelo.php');
 //Clase que hereda la conexión a la BBDD y enseña los productos.
 class ModeloProducto extends BaseModelo {
 
@@ -19,7 +19,7 @@ class ModeloProducto extends BaseModelo {
 
     public function obtenerProductos(){
 // Llamo para que aparezcan todos los productos asociados al producto.
-        $query =  'SELECT * FROM ' . $this->tabla . ' ORDER BY nombre ASC';
+        $query =  'SELECT id, nombre FROM ' . $this->tabla . ' ORDER BY nombre ASC';
         $stmt = $this->pdo->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -31,4 +31,3 @@ class ModeloProducto extends BaseModelo {
 
 
 
-?>
